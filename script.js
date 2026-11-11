@@ -77,6 +77,16 @@ function updateFavoritesDisplay() {
     }
 }
 
+// Restore the appearance of previously favorited items
+favoriteButtons.forEach(button => {
+    const itemName = button.getAttribute('data-item');
+
+    if (userFavorites.includes(itemName)) {
+        button.textContent = 'Remove from Favorites';
+        button.classList.add('favorited');
+    }
+});
+
 function loadStoredFavorites() {
     const savedFavorites = localStorage.getItem('bakeryFavorites');
     if (savedFavorites) {
@@ -106,7 +116,7 @@ function setupFormValidation() {
 
         //Check 2: Email Format Validation
         const emailValue = emailInput.value.trim();
-        if (!emailValue || !emailValue.include('@') || !emailValue.include('.')){
+        if (!emailValue || !emailValue.includes('@') || !emailValue.includes('.')){
             showError(emailInput, 'Please enter a valid email address containing "@" and a domain.');
             isValid = false;
         }
